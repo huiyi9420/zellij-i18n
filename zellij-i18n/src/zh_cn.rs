@@ -1,0 +1,220 @@
+//! Simplified Chinese (zh-CN) translations for Zellij UI.
+
+use crate::TranslationKey;
+
+pub fn translate(key: TranslationKey) -> &'static str {
+    match key {
+        // ── first_line.rs: 模式全称标签 ──────────────────────────────────
+        TranslationKey::ModeLock => "锁定",
+        TranslationKey::ModeUnlock => "解锁",
+        TranslationKey::ModePane => "窗格",
+        TranslationKey::ModeTab => "标签",
+        TranslationKey::ModeResize => "缩放",
+        TranslationKey::ModeSearch => "搜索",
+        TranslationKey::ModeQuit => "退出",
+        TranslationKey::ModeSession => "会话",
+        TranslationKey::ModeMove => "移动",
+        TranslationKey::ModeTmux => "兼容",
+
+        // ── first_line.rs: 模式简称标签 ──────────────────────────────────
+        TranslationKey::ModeLockShort => "锁",
+        TranslationKey::ModeUnlockShort => "解",
+        TranslationKey::ModePaneShort => "窗",
+        TranslationKey::ModeTabShort => "标",
+        TranslationKey::ModeResizeShort => "缩",
+        TranslationKey::ModeSearchShort => "搜",
+        TranslationKey::ModeQuitShort => "退",
+        TranslationKey::ModeSessionShort => "会",
+        TranslationKey::ModeMoveShort => "移",
+        TranslationKey::ModeTmuxShort => "兼",
+
+        // ── 窗格模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::PaneNew => "新建",
+        TranslationKey::PaneChangeFocus => "切换焦点",
+        TranslationKey::PaneClose => "关闭",
+        TranslationKey::PaneRename => "重命名",
+        TranslationKey::PaneToggleFullscreen => "全屏切换",
+        TranslationKey::PaneToggleFloating => "浮动切换",
+        TranslationKey::PaneToggleEmbed => "嵌入切换",
+        TranslationKey::PaneSplitRight => "向右分割",
+        TranslationKey::PaneSplitDown => "向下分割",
+        TranslationKey::PaneStack => "堆叠",
+        TranslationKey::PaneSelectPane => "选择窗格",
+
+        // ── 标签模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::TabNew => "新建",
+        TranslationKey::TabChangeFocus => "切换焦点",
+        TranslationKey::TabClose => "关闭",
+        TranslationKey::TabRename => "重命名",
+        TranslationKey::TabSync => "同步",
+        TranslationKey::TabBreakPaneToNewTab => "拆分到新标签",
+        TranslationKey::TabBreakPaneLeftRight => "拆分左右",
+        TranslationKey::TabToggle => "切换",
+        TranslationKey::TabSelectPane => "选择窗格",
+
+        // ── 缩放模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::ResizeIncreaseDecreaseSize => "增大/缩小",
+        TranslationKey::ResizeIncreaseTo => "增大至",
+        TranslationKey::ResizeDecreaseFrom => "缩小自",
+        TranslationKey::ResizeSelectPane => "选择窗格",
+
+        // ── 移动模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::MoveSwitchLocation => "切换位置",
+        TranslationKey::MoveWhenDone => "完成后返回",
+
+        // ── 滚动模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::ScrollEnterSearchTerm => "输入搜索词",
+        TranslationKey::ScrollScroll => "滚动",
+        TranslationKey::ScrollScrollPage => "翻页",
+        TranslationKey::ScrollScrollHalfPage => "半页滚动",
+        TranslationKey::ScrollEditScrollback => "编辑回滚内容",
+        TranslationKey::ScrollSelectPane => "选择窗格",
+
+        // ── 输入搜索模式键绑定提示 ──────────────────────────────────────
+        TranslationKey::EnterSearchWhenDone => "完成后",
+        TranslationKey::EnterSearchCancel => "取消",
+
+        // ── 搜索模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::SearchEnterSearchTerm => "输入搜索词",
+        TranslationKey::SearchScroll => "滚动",
+        TranslationKey::SearchScrollPage => "翻页",
+        TranslationKey::SearchScrollHalfPage => "半页滚动",
+        TranslationKey::SearchDown => "向下搜索",
+        TranslationKey::SearchUp => "向上搜索",
+        TranslationKey::SearchCaseSensitive => "区分大小写",
+        TranslationKey::SearchWrap => "循环",
+        TranslationKey::SearchWholeWords => "全词匹配",
+
+        // ── 会话模式键绑定提示 ──────────────────────────────────────────
+        TranslationKey::SessionDetach => "分离",
+        TranslationKey::SessionSessionManager => "会话管理器",
+        TranslationKey::SessionShare => "共享",
+        TranslationKey::SessionConfigure => "配置",
+        TranslationKey::SessionLayoutManager => "布局管理器",
+        TranslationKey::SessionPluginManager => "插件管理器",
+        TranslationKey::SessionAbout => "关于",
+        TranslationKey::SessionSelectPane => "选择窗格",
+
+        // ── Tmux 模式键绑定提示 ────────────────────────────────────────
+        TranslationKey::TmuxMoveFocus => "切换焦点",
+        TranslationKey::TmuxSplitDown => "向下分割",
+        TranslationKey::TmuxSplitRight => "向右分割",
+        TranslationKey::TmuxFullscreen => "全屏",
+        TranslationKey::TmuxNewTab => "新建标签",
+        TranslationKey::TmuxRenameTab => "重命名标签",
+        TranslationKey::TmuxPreviousTab => "上一标签",
+        TranslationKey::TmuxNextTab => "下一标签",
+        TranslationKey::TmuxSelectPane => "选择窗格",
+
+        // ── 重命名窗格/标签模式 ────────────────────────────────────────
+        TranslationKey::RenameWhenDone => "完成后返回",
+        TranslationKey::RenameSelectPane => "选择窗格",
+
+        // ── 短提示标签 ──────────────────────────────────────────────────
+        TranslationKey::ShortNew => "新建",
+        TranslationKey::ShortMove => "移动",
+        TranslationKey::ShortClose => "关闭",
+        TranslationKey::ShortRename => "重命名",
+        TranslationKey::ShortFullscreen => "全屏",
+        TranslationKey::ShortFloating => "浮动",
+        TranslationKey::ShortEmbed => "嵌入",
+        TranslationKey::ShortSelect => "选择",
+        TranslationKey::ShortBreakOut => "拆出",
+        TranslationKey::ShortBreak => "拆分",
+        TranslationKey::ShortToggle => "切换",
+        TranslationKey::ShortSync => "同步",
+        TranslationKey::ShortIncreaseDecrease => "增大/缩小",
+        TranslationKey::ShortIncrease => "增大",
+        TranslationKey::ShortDecrease => "缩小",
+        TranslationKey::ShortSearch => "搜索",
+        TranslationKey::ShortScroll => "滚动",
+        TranslationKey::ShortEdit => "编辑",
+        TranslationKey::ShortDone => "完成",
+        TranslationKey::ShortCancel => "取消",
+        TranslationKey::ShortDown => "向下",
+        TranslationKey::ShortUp => "向上",
+        TranslationKey::ShortCase => "大小写",
+        TranslationKey::ShortWrap => "循环",
+        TranslationKey::ShortWhole => "全词",
+        TranslationKey::ShortDetach => "分离",
+        TranslationKey::ShortManager => "管理",
+        TranslationKey::ShortRight => "向右",
+        TranslationKey::ShortStack => "堆叠",
+        TranslationKey::ShortPrevious => "上一个",
+        TranslationKey::ShortNext => "下一个",
+        TranslationKey::ShortShare => "共享",
+        TranslationKey::ShortConfig => "配置",
+        TranslationKey::ShortLayouts => "布局",
+        TranslationKey::ShortPlugins => "插件",
+        TranslationKey::ShortAbout => "关于",
+        TranslationKey::ShortBack => "返回",
+
+        // ── 状态消息 ──────────────────────────────────────────────────
+        TranslationKey::StatusInterfaceLocked => " -- 界面已锁定 -- ",
+        TranslationKey::StatusFullscreen => "全屏",
+        TranslationKey::StatusFloatingPanesVisible => "浮动窗格可见",
+        TranslationKey::StatusHiddenPanes => " 个隐藏窗格",
+        TranslationKey::StatusPress => "按 ",
+        TranslationKey::StatusToHide => "隐藏。",
+        TranslationKey::StatusTextCopiedToClipboard => "文本已复制到系统剪贴板",
+        TranslationKey::StatusTextCopiedToPrimarySelection => "文本已复制到主选区",
+        TranslationKey::StatusTextPipedToCommand => "文本已输出到外部命令",
+        TranslationKey::StatusClipboardError => " 剪贴板使用出错。",
+
+        // ── 单行 UI 模式文本 ──────────────────────────────────────────
+        TranslationKey::OluNewPane => "新建窗格",
+        TranslationKey::OluChangeFocus => "切换焦点",
+        TranslationKey::OluResize => "缩放",
+        TranslationKey::OluFloating => "浮动",
+        TranslationKey::OluFocus => "焦点",
+        TranslationKey::OluRenamingPane => "正在重命名窗格",
+        TranslationKey::OluRenamingTab => "正在重命名标签",
+        TranslationKey::OluEnteringSearchTerm => "正在输入搜索词",
+        TranslationKey::OluSearching => "正在搜索",
+
+        // ── 紧凑栏操作描述 ──────────────────────────────────────────────
+        TranslationKey::CbMoveFocus => "切换焦点",
+        TranslationKey::CbMovePane => "移动窗格",
+        TranslationKey::CbResizeIncrease => "沿方向增大",
+        TranslationKey::CbResizeDecrease => "沿方向减小",
+        TranslationKey::CbResizeAny => "增大或减小",
+        TranslationKey::CbSearch => "搜索",
+        TranslationKey::CbSplitRightDown => "向右/下分割",
+        TranslationKey::CbNewPane => "新建窗格",
+        TranslationKey::CbBreakPaneAdjacent => "拆分到相邻标签",
+        TranslationKey::CbMoveTabFocus => "切换标签焦点",
+        TranslationKey::CbScroll => "滚动",
+        TranslationKey::CbScrollPage => "翻页",
+        TranslationKey::CbScrollHalfPage => "半页滚动",
+        TranslationKey::CbSessionManager => "会话管理器",
+        TranslationKey::CbPluginManager => "插件管理器",
+        TranslationKey::CbConfiguration => "配置",
+        TranslationKey::CbAboutZellij => "关于 Zellij",
+        TranslationKey::CbRenamePane => "重命名窗格",
+        TranslationKey::CbRenameTab => "重命名标签",
+        TranslationKey::CbLock => "锁定",
+        TranslationKey::CbUnlock => "解锁",
+        TranslationKey::CbFloatOrEmbed => "浮动或嵌入",
+        TranslationKey::CbNewStackedPane => "新建堆叠窗格",
+        TranslationKey::CbToggleFullscreen => "全屏切换",
+        TranslationKey::CbShowHideFloatingPanes => "显示/隐藏浮动窗格",
+        TranslationKey::CbClosePane => "关闭窗格",
+        TranslationKey::CbCloseTab => "关闭标签",
+        TranslationKey::CbSyncPanesInTab => "同步标签内窗格",
+        TranslationKey::CbCircleTabFocus => "循环切换标签",
+        TranslationKey::CbBreakPaneToNewTab => "拆分到新标签",
+        TranslationKey::CbEditScrollback => "编辑回滚",
+        TranslationKey::CbNewTab => "新建标签",
+        TranslationKey::CbDetach => "分离",
+        TranslationKey::CbQuit => "退出",
+        TranslationKey::CbOtherAction => "其他操作",
+
+        // ── 紧凑栏 tooltip.rs (输入搜索/重命名) ──────────────────────
+        TranslationKey::CbEnteringSearchTerm => "正在输入搜索词...",
+        TranslationKey::CbRenamingTab => "正在重命名标签...",
+        TranslationKey::CbRenamingPane => "正在重命名窗格...",
+
+        // ── 标签栏 ──────────────────────────────────────────────────────
+        TranslationKey::TbZellij => " Zellij ",
+    }
+}
