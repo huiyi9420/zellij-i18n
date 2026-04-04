@@ -158,7 +158,9 @@ pub fn translate(key: TranslationKey) -> &'static str {
         TranslationKey::StatusPress => "Press ",
         TranslationKey::StatusToHide => "to hide.",
         TranslationKey::StatusTextCopiedToClipboard => "Text copied to system clipboard",
-        TranslationKey::StatusTextCopiedToPrimarySelection => "Text copied to system primary selection",
+        TranslationKey::StatusTextCopiedToPrimarySelection => {
+            "Text copied to system primary selection"
+        }
         TranslationKey::StatusTextPipedToCommand => "Text piped to external command",
         TranslationKey::StatusClipboardError => " Error using the system clipboard.",
 
