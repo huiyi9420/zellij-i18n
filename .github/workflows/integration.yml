@@ -1,0 +1,83 @@
+name: Full Integration
+
+on:
+  schedule:
+    - cron: "3 6 * * 1" # 每周一 UTC 6:03
+  workflow_dispatch:
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  full-integration:
+    name: Full zellij build + test + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: zellij-i18n-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: zellij-org/zellij
+          path: zellij-upstream
+          fetch-depth: 0
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.92.0
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-wasip1
+
+      - name: Install protoc
+        uses: arduino/setup-protoc@v3
+        with:
+          version: "25.x"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "zellij-upstream -> zellij-upstream/target"
+          cache-targets: true
+          cache-on-failure: true
+
+      - name: Apply i18n patch
+        working-directory: zellij-upstream
+        run: |
+          git apply $GITHUB_WORKSPACE/zellij-i18n-repo/0001-feat-i18n.patch
+
+      - name: Build all (WASM plugins + native)
+        working-directory: zellij-upstream
+        run: cargo xtask build
+
+      - name: Run all tests
+        working-directory: zellij-upstream
+        run: cargo xtask test
+
+      - name: Run clippy
+        working-directory: zellij-upstream
+        run: cargo xtask clippy
+
+      - name: Verify WASM plugins exist
+        working-directory: zellij-upstream
+        run: |
+          echo "Checking WASM plugin artifacts..."
+          PLUGINS=(compact-bar status-bar strider tab-bar session-manager configuration plugin-manager about)
+          MISSING=0
+          for plugin in "${PLUGINS[@]}"; do
+            if [ -f "zellij-utils/assets/plugins/${plugin}.wasm" ]; then
+              echo "  ✓ ${plugin}.wasm"
+            else
+              echo "  ✗ ${plugin}.wasm MISSING"
+              MISSING=1
+            fi
+          done
+          if [ $MISSING -ne 0 ]; then
+            echo "::error::Some WASM plugins are missing!"
+            exit 1
+          fi
+          echo "All WASM plugins verified."

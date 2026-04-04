@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # ────────────────────────────────────────────
+  # Phase 1: 快速并行验证 (< 2 分钟)
+  # ────────────────────────────────────────────
+
+  crate-test:
+    name: Crate / test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zellij-i18n
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "zellij-i18n -> zellij-i18n/target"
+      - run: cargo test --verbose
+
+  format-check:
+    name: Crate / fmt
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zellij-i18n
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --check
+
+  clippy:
+    name: Crate / clippy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zellij-i18n
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "zellij-i18n -> zellij-i18n/target"
+      - run: cargo clippy -- -D warnings
+
+  patch-apply-test:
+    name: Patch / apply check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: zellij-i18n-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: zellij-org/zellij
+          path: zellij-upstream
+          fetch-depth: 0
+      - name: Apply i18n patch
+        working-directory: zellij-upstream
+        run: |
+          git apply --stat $GITHUB_WORKSPACE/zellij-i18n-repo/0001-feat-i18n.patch
+          git apply $GITHUB_WORKSPACE/zellij-i18n-repo/0001-feat-i18n.patch
+      - name: Verify zellij-i18n compiles
+        working-directory: zellij-upstream
+        run: |
+          rustup default stable
+          cargo check -p zellij-i18n
+
+  # ────────────────────────────────────────────
+  # Phase 2: 集成编译 (依赖 patch-apply-test)
+  # ────────────────────────────────────────────
+
+  integration-build:
+    name: Integration / build
+    needs: patch-apply-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: zellij-i18n-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: zellij-org/zellij
+          path: zellij-upstream
+          fetch-depth: 0
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.92.0
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-wasip1
+
+      - name: Install protoc
+        uses: arduino/setup-protoc@v3
+        with:
+          version: "25.x"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "zellij-upstream -> zellij-upstream/target"
+          cache-targets: true
+          cache-on-failure: true
+
+      - name: Apply patch and build
+        working-directory: zellij-upstream
+        run: |
+          git apply $GITHUB_WORKSPACE/zellij-i18n-repo/0001-feat-i18n.patch
+          cargo xtask build
+
+  # ────────────────────────────────────────────
+  # Phase 3: 集成测试 (依赖 integration-build)
+  # ────────────────────────────────────────────
+
+  integration-test:
+    name: Integration / test
+    needs: integration-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: zellij-i18n-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: zellij-org/zellij
+          path: zellij-upstream
+          fetch-depth: 0
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.92.0
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-wasip1
+
+      - name: Install protoc
+        uses: arduino/setup-protoc@v3
+        with:
+          version: "25.x"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "zellij-upstream -> zellij-upstream/target"
+          cache-targets: true
+          cache-on-failure: true
+
+      - name: Apply patch and test
+        working-directory: zellij-upstream
+        run: |
+          git apply $GITHUB_WORKSPACE/zellij-i18n-repo/0001-feat-i18n.patch
+          cargo xtask test
