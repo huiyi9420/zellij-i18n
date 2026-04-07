@@ -1,0 +1,366 @@
+    Checking configuration v0.1.0 (/Users/zhaolulu/Projects/zellij-i18n/default-plugins/configuration)
+    Checking configuration v0.1.0 (/Users/zhaolulu/Projects/zellij-i18n/default-plugins/configuration)
+error[E0599]: no variant or associated item named `CfDefaultPresetLabel` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:456:48
+    |
+456 |         let default_text = t(self.language, K::CfDefaultPresetLabel);
+    |                                                error[E0599]: no variant or associated item named `CfDefaultPresetLabel` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:456:48
+    |
+456 |         let default_text = t(self.language, K::CfDefaultPresetLabel);
+    |                                                ^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+error[E0599]: no variant or associated item named `CfUnlockFirstPresetLabel` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:558:53
+    |
+558 error[E0599]: no variant or associated item named `CfUnlockFirstPresetLabel` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:558:53
+    |
+558 |         let unlock_first_text = t(self.language, K::CfUnlockFirstPresetLabel);
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+|         let unlock_first_text = t(self.language, K::CfUnlockFirstPresetLabel);
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+error[E0599]: no variant or associated item named `CfUnlockFirstPresetLabelShort` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:647:57error[E0599]: no variant or associated item named `CfUnlockFirstPresetLabelShort` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:647:57
+    |
+647 |                 NestedListItem::new(t(self.language, K::CfUnlockFirstPresetLabelShort)).color_range(1, ..),
+    |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+
+    |
+647 |                 NestedListItem::new(t(self.language, K::CfUnlockFirstPresetLabelShort)).color_range(1, ..),
+    |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:713:37
+    |
+713 |                 t(self.language, K::CfLeaderKeysModes),
+    |                                     ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |default-plugins/configuration/src/presets_screen.rs:713:37
+    |
+713 |                 t(self.language, K::CfLeaderKeysModes),
+    |                                     ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+713 -                 t(self.language, K::CfLeaderKeysModes),
+713
+help: there is a variant with a similar name
+    |
+713 -                 t(self.language, K::CfLeaderKeysModes),
+713 +                 t(self.language, K::CfLeaderKeysFull,
+    |
+
+ +                 t(self.language, K::CfLeaderKeysFull,
+    |
+
+error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:725:51
+    |
+725error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:725:51
+    |
+725 | ...                   + t(self.language, K::CfLeaderKeysModes).chars().count() + 4
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+725 -                             + t(self.language, K::CfLeaderKeysModes).chars().count() + 4
+725 +                             + t(self.language, K::CfLeaderKeysFull.chars().count() + 4
+    |
+
+ | ...                   + t(self.language, K::CfLeaderKeysModes).chars().count() + 4
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+725 -                             + t(self.language, K::CfLeaderKeysModes).chars().count() + 4
+725 +                             + t(self.language, K::CfLeaderKeysFull.chars().count() + 4
+    |
+
+error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:727:51
+    |
+727 | error[E0599]: no variant or associated item named `CfLeaderKeysModes` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:727:51
+    |
+727 | ...                   + t(self.language, K::CfLeaderKeysModes).chars().count() + 4 + secondary_modifier_key_text_len,
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    ...                   + t(self.language, K::CfLeaderKeysModes).chars().count() + 4 + secondary_modifier_key_text_len,
+    |                                             ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+727 - |
+help: there is a variant with a similar name
+    |
+727 -                             + t(self.language, K::CfLeaderKeysModes).chars().count() + 4 + secondary_modifier_key_text_len,
+727                             + t(self.language, K::CfLeaderKeysModes).chars().count() + 4 + secondary_modifier_key_text_len,
+727 +                             + t(self.language, K::CfLeaderKeysFull.chars().count() + 4 + secondary_modifier_key_text_len,
+    |
+
++                             + t(self.language, K::CfLeaderKeysFull.chars().count() + 4 + secondary_modifier_key_text_len,
+    |
+
+error[E0599]: no variant or associated item named `CfHelpWizardFull` found for enum `TranslationKey` in the current scope
+   --> error[E0599]: no variant or associated item named `CfHelpWizardFull` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:765:50
+    |default-plugins/configuration/src/presets_screen.rs:765:50
+    |
+765 |         let full_help_text = t(self.language, K::CfHelpWizardFull);
+    |                                                  
+765 |         let full_help_text = t(self.language, K::CfHelpWizardFull);
+    |                                                  ^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+error[E0599]: no variant or associated item named `CfHelpWizardShort` found for enum `TranslationKey` in the current scope
+   --> error[E0599]: no variant or associated item named `CfHelpWizardShort` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:766:51
+    |
+766 |         let short_help_text = t(self.language, K::CfHelpWizardShort);
+    |default-plugins/configuration/src/presets_screen.rs:766:51
+    |
+766 |         let short_help_text = t(self.language, K::CfHelpWizardShort);
+    |                                                   ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+                                                   ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+error[E0599]: no variant or associated item named `CfHelpPresetsFull` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:826:50
+    |
+error[E0599]: no variant or associated item named `CfHelpPresetsFull` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/presets_screen.rs:826:50
+    |
+826 |         let full_help_text = t(self.language, K::CfHelpPresetsFull);
+    |                                                  ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+826 |         let full_help_text = t(self.language, K::CfHelpPresetsFull);
+    |                                                  ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+826     |
+help: there is a variant with a similar name
+    |
+826 -         let full_help_text = t(self.language, K::CfHelpPresetsFull);
+826 +         let full_help_text = t(self.language, K::CfHelpPresetsLong-         let full_help_text = t(self.language, K::CfHelpPresetsFull);
+826 +         let full_help_text = t(self.language, K::CfHelpPresetsLong;
+    |
+
+;
+    |
+
+error[E0599]: no variant or associated item named `CfUnlockToggleDescMid` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:374:28
+    |
+374 | error[E0599]: no variant or associated item named `CfUnlockToggleDescMid` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:374:28
+    |
+374 |             t(language, K::CfUnlockToggleDescMid)
+    |                            ^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+374 -             t(language, K::            t(language, K::CfUnlockToggleDescMid)
+    |                            ^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+374 -             t(language, K::CfUnlockToggleDescMid)
+374 +             t(language, K::CfUnlockToggleMid
+    |CfUnlockToggleDescMid)
+374 +             t(language, K::CfUnlockToggleMid
+    |
+
+
+
+error[E0599]: no variant or associated item named `CfSecondaryModifierDescFull` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:379:28
+    |
+379 |             t(language, K::CfSecondaryModifierDescFull)
+error[E0599]: no variant or associated item named `CfSecondaryModifierDescFull` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:379:28
+    |
+379 |             t(language, K::CfSecondaryModifierDescFull)
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+        |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+379 -             t(language, K::CfSecondaryModifierDescFull)
+379 + |
+379 -             t(language, K::CfSecondaryModifierDescFull)
+379 +             t(language, K::CfSecondaryModifierFull
+                t(language, K::CfSecondaryModifierFull
+    |
+
+|
+
+error[E0599]: no variant or associated item named `CfSecondaryModifierDescMid` found for enum `TranslationKey` in the current scope
+   --> error[E0599]: no variant or associated item named `CfSecondaryModifierDescMid` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:381:28
+    |default-plugins/configuration/src/rebind_leaders_screen.rs:381:28
+    |
+381 |             t(language, K::CfSecondaryModifierDescMid)
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+381 |             t(language, K::CfSecondaryModifierDescMid)
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+381 -             t(language, K::CfSecondaryModifierDescMid)
+381 +  variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+381 -             t(language, K::CfSecondaryModifierDescMid)
+381 +             t(language, K::CfSecondaryModifierMid
+    |
+
+            t(language, K::CfSecondaryModifierMid
+    |
+
+error[E0599]: no variant or associated item named `CfHelpRebindMedium` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:587:47
+    |
+587 error[E0599]: no variant or associated item named `CfHelpRebindMedium` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:587:47
+    |
+587 |         let help_text_medium = t(language, K::CfHelpRebindMedium);
+    |                                               ^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |         let help_text_medium = t(language, K::CfHelpRebindMedium);
+    |                                               ^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+587 - |
+help: there is a variant with a similar name
+    |
+587 -         let help_text_medium = t(language, K::CfHelpRebindMedium);
+587 +         let help_text_medium = t(language, K::CfHelpDefaultMedium;
+    |
+
+        let help_text_medium = t(language, K::CfHelpRebindMedium);
+587 +         let help_text_medium = t(language, K::CfHelpDefaultMedium;
+    |
+
+error[E0599]: no variant or associated item named `CfHelpRebindShort` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:588:46
+    |
+588error[E0599]: no variant or associated item named `CfHelpRebindShort` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:588:46
+    |
+588 |         let help_text_short = t(language, K::CfHelpRebindShort);
+    |                                              ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+ |         let help_text_short = t(language, K::CfHelpRebindShort);
+    |                                              ^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+
+
+error[E0599]: no variant or associated item named `CfHelpRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:589:48
+    |
+589 |         let help_text_minimum = t(language, K::CfHelpRebindMinimum);
+    error[E0599]: no variant or associated item named `CfHelpRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:589:48
+    |
+589 |         let help_text_minimum = t(language, K::CfHelpRebindMinimum);
+    |                                                ^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+589|                                                ^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+589 -         let help_text_minimum = t(language, K::CfHelpRebindMinimum);
+589 +         let help_text_minimum = t(language, K:: -         let help_text_minimum = t(language, K::CfHelpRebindMinimum);
+589 +         let help_text_minimum = t(language, K::CfHelpDefaultMinimum;
+    |
+
+CfHelpDefaultMinimum;
+    |
+
+error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:647:45
+    |
+647 | error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:647:45
+    |
+647 |         let help_text_long = t(language, K::CfHelpPresetsRebindMinimum);
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+647 -         let help_text_long = t(language, K::CfHelpPresetsRebindMinimum);
+647 +         let help_text_long = t(language, K::CfHelpPresetsMinimum;        let help_text_long = t(language, K::CfHelpPresetsRebindMinimum);
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+647 -         let help_text_long = t(language, K::CfHelpPresetsRebindMinimum);
+647 +         let help_text_long = t(language, K::CfHelpPresetsMinimum;
+    |
+
+
+    |
+
+error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:649:46
+    |
+649 |         let help_text_short = t(language, K::CfHelpPresetsRebindMinimum);
+--> default-plugins/configuration/src/rebind_leaders_screen.rs:649:46
+    |
+649 |         let help_text_short = t(language, K::CfHelpPresetsRebindMinimum);
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+     variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+649 -         let help_text_short = t(language, K::CfHelpPresetsRebindMinimum);
+649|
+649 -         let help_text_short = t(language, K::CfHelpPresetsRebindMinimum);
+649 +         let help_text_short = t(language, K::CfHelpPresetsMinimum;
+    |
+ +         let help_text_short = t(language, K::CfHelpPresetsMinimum;
+    |
+
+
+error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:650:48
+    |
+650 |         let help_text_minimum = t(language, K::CfHelpPresetsRebindMinimum);
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+650 -         let help_text_minimum = t(language, K::CfHelpPresetsRebindMinimum);
+650 +         let help_text_minimum = t(language, K::CfHelpPresetsMinimum;
+    |
+
+error[E0599]: no variant or associated item named `CfHelpPresetsRebindMinimum` found for enum `TranslationKey` in the current scope
+   --> default-plugins/configuration/src/rebind_leaders_screen.rs:650:48
+    |
+650 |         let help_text_minimum = t(language, K::CfHelpPresetsRebindMinimum);
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ variant or associated item not found in `TranslationKey`
+    |
+help: there is a variant with a similar name
+    |
+650 -         let help_text_minimum = t(language, K::CfHelpPresetsRebindMinimum);
+650 +         let help_text_minimum = t(language, K::CfHelpPresetsMinimum;
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `configuration` (bin "configuration") due to 18 previous errors
+error: could not compile `configuration` (bin "configuration") due to 18 previous errors
